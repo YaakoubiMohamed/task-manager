@@ -1,0 +1,75 @@
+<div class="register-container">
+  <h2>Create Account</h2>
+
+  @if (errorMessage()) {
+    <div class="error-message" role="alert">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+    <div class="form-group">
+      <label for="displayName">Display Name</label>
+      <input
+        type="text"
+        id="displayName"
+        formControlName="displayName"
+        autocomplete="name"
+      />
+      @if (registerForm.controls.displayName.touched && registerForm.controls.displayName.invalid) {
+        <span class="field-error">Display name is required (min 2 characters)</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        formControlName="email"
+        autocomplete="email"
+      />
+      @if (registerForm.controls.email.touched && registerForm.controls.email.invalid) {
+        <span class="field-error">Please enter a valid email address</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        formControlName="password"
+        autocomplete="new-password"
+      />
+      @if (registerForm.controls.password.touched && registerForm.controls.password.invalid) {
+        <span class="field-error">Password must be at least 6 characters</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <input
+        type="password"
+        id="confirmPassword"
+        formControlName="confirmPassword"
+        autocomplete="new-password"
+      />
+      @if (registerForm.controls.confirmPassword.touched && registerForm.controls.confirmPassword.invalid) {
+        <span class="field-error">Please confirm your password</span>
+      }
+    </div>
+
+    <button type="submit" [disabled]="isLoading()">
+      @if (isLoading()) {
+        Creating account...
+      } @else {
+        Register
+      }
+    </button>
+  </form>
+
+  <p class="signin-link">
+    Already have an account? <a routerLink="/">Sign In</a>
+  </p>
+</div>

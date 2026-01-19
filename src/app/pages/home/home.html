@@ -1,0 +1,22 @@
+<div class="home-container">
+  <section class="welcome-section">
+    <h1>{{ welcomeMessage() }}</h1>
+
+    @if (currentUser(); as userInfo) {
+      <p class="user-greeting">
+        Hello, {{ userInfo.email ?? 'User' }}!
+      </p>
+    }
+  </section>
+
+  <section class="tasks-section">
+    <div class="section-header">
+      <h2>Your Tasks</h2>
+      <button class="add-task-btn">+ Add Task</button>
+    </div>
+
+    <div class="tasks-placeholder">
+      <p>No tasks yet. Create your first task to get started!</p>
+    </div>
+  </section>
+</div>
